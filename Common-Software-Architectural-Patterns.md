@@ -112,4 +112,4 @@
 
 ### Comparison of Architectural Patterns
 #### The table given below summarizes the pros and cons of each architectural pattern.
-
+[[Wiki_Images/Arch_Comparisions.jpg]]
