@@ -1,6 +1,4 @@
 
-## Creating and Destroying Objects
-
 
 ### 1. Consider a builder when faced with many constructor parameters.
 
