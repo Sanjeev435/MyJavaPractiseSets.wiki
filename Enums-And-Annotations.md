@@ -1,4 +1,3 @@
-## Enums And Annotations:
 
 ### 1. Use enums instead of int constants :
 * Old way to decalre a static final int constant is known as <i>enum pattern</i>
