@@ -1,2 +1,2 @@
 # Effective Java Notes
-  * Generics
+  * [Generics](https://github.com/Sanjeev435/MyJavaPractiseSets/wiki/Generics)
