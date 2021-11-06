@@ -80,6 +80,7 @@ Although Object is a concrete class, it is designed primarily for extension. <b>
 * We also can choose to lazily initialize the hash code the first time hashCode is invoked. But beware to do so only for thread-safe classes.
 
 
+- - - -
 ### 3. Always override toString.
 
 * The <b>toString()</b> contract goes on to say, <b><i>“It is recommended that all subclasses override this method.”</i></b>
@@ -89,54 +90,38 @@ Although Object is a concrete class, it is designed primarily for extension. <b>
 * We should write a toString method in any abstract class whose subclasses share a common string representation.
 
 
-**XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX**
-
-
+- - - -
 ### 4. Override clone judiciously
 
-* The purpose of Cloneable interface, given that it contains no methods is very interesting. It determines the behavior 
-  of Object’s protected clone implementation: if a class implements Cloneable, Object’s clone method returns a 
-  field-by-field copy of the object; otherwise it throws CloneNotSupportedException.
+* The purpose of Cloneable interface, given that it contains no methods is very interesting. It determines the behavior of Object’s protected clone implementation: if a class implements Cloneable, Object’s clone method returns a field-by-field copy of the object; otherwise it throws <b>CloneNotSupportedException.</b>
 
 * In practice, a class implementing Cloneable is expected to provide a properly functioning public clone method.
 
 * Immutable classes should never provide a clone method because it would merely encourage wasteful copying.
 
-* In effect, the clone method functions as a constructor; you must ensure that it does no harm to the original object 
-  and that it properly establishes invariants on the clone.
+* In effect, the clone method functions as a constructor; you must ensure that it does no harm to the original object and that it properly establishes invariants on the clone.
 
 * A better approach to object copying is to provide a copy constructor or copy factory.
 
 
-**XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX**
-
-
+- - - -
 ### 4. Consider implementing Comparable
 
-* It is the sole method in the Comparable interface. It is similar in character to Object’s equals method, except that 
-  it permits order comparisons in addition to simple equality comparisons, and it is generic.
+* It is the sole method in the Comparable interface. It is similar in character to Object’s equals method, except that it permits order comparisons in addition to simple equality comparisons, and it is generic.
 
-* Compares this object with the specified object for order. Returns a negative integer, zero, or a positive integer as 
-  this object is less than, equal to, or greater than the specified object. Throws ClassCastException if the specified 
-  object’s type prevents it from being compared to this object
+* Compares this object with the specified object for order. Returns a negative integer, zero, or a positive integer as this object is less than, equal to, or greater than the specified object. Throws ClassCastException if the specified object’s type prevents it from being compared to this object
 
-* The notation sgn(expression) designates the mathematical signum function, which is defined to return -1, 0, or 1, 
-  according to whether the value of expression is negative, zero, or positive.
-  • The implementor must ensure that sgn(x.compareTo(y)) == -sgn(y.compareTo(x)) for all x and y. (This implies that 
-    x.compareTo(y) must throw an exception if and only if y.compareTo(x) throws an exception.)
-  • The implementor must also ensure that the relation is transitive: (x.compareTo(y) > 0 && y.compareTo(z) > 0) implies 
-    x.compareTo(z) > 0.
-  • Finally, the implementor must ensure that x.compareTo(y) == 0 implies that sgn(x.compareTo(z)) == sgn(y.compareTo(z)), 
-    for all z.
-  • It is strongly recommended, but not required, that (x.compareTo(y) == 0) == (x.equals(y)).
-    For. e.g: BigDecimal class, whose compareTo method is inconsistent with equals.
+* The notation sgn(expression) designates the mathematical signum function, which is defined to return <b>-1, 0, or 1,</b> according to whether the value of expression is <b>negative, zero, or positive.</b>
+   * The implementer must ensure that <b>sgn(x.compareTo(y)) == -sgn(y.compareTo(x)) for all x and y.</b> <b><i>(This implies that x.compareTo(y) must throw an exception if and only if y.compareTo(x) throws an exception.)</i></b>
+   * The implementer must also ensure that the relation is transitive: <b>(x.compareTo(y) > 0 && y.compareTo(z) > 0) implies x.compareTo(z) > 0.</b>
+   * Finally, the implementor must ensure that <b>x.compareTo(y) == 0 implies that sgn(x.compareTo(z)) == sgn(y.compareTo(z)), </b> for all z.
+   * It is strongly recommended, but not required, that <b>(x.compareTo(y) == 0) == (x.equals(y)).</b>
+    > For. e.g: BigDecimal class, whose compareTo method is inconsistent with equals.
 
-* To compare object reference fields, invoke the compareTo method recursively. If a field does not implement Comparable 
-  or you need a nonstandard ordering, use a Comparator instead.
+* To compare object reference fields, invoke the compareTo method recursively. If a field does not implement Comparable or you need a nonstandard ordering, use a Comparator instead.
 
 * Use of the relational operators < and > in compareTo methods is verbose and error-prone and no longer recommended.
 
-* Comparator interface was outfitted with a set of comparator construction methods, which enable fluent construction of 
-  comparators. These comparators can then be used to implement a compareTo method, as required by the Comparable interface.
+* Comparator interface was outfitted with a set of comparator construction methods, which enable fluent construction of comparators. These comparators can then be used to implement a compareTo method, as required by the Comparable interface.
 
 * In Java 7, static compare methods were added to all of Java’s boxed primitive classes.
