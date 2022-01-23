@@ -39,8 +39,8 @@
   A close second is that programs using your API are easier to read because they aren’t cluttered with unfamiliar exceptions. <br/>
   Last (and least), fewer exception classes means a smaller memory footprint and less time spent loading classes.
 
-* Do not reuse Exception, RuntimeException, Throwable, or Error directly. <br/>
-  Treat these classes as if they were abstract  <br/>
+* Do not reuse Exception, RuntimeException, Throwable, or Error directly. Treat these classes as if they were abstract
+
 |            Exception            |                                 Occasion for Use                              |
 |:-------------------------------:|:-----------------------------------------------------------------------------:|
 |    IllegalArgumentException     |                    Non-null parameter value is inappropriate                  |
